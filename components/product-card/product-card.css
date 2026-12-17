@@ -1,3 +1,16 @@
-img, .placeholder { width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; }
-img { object-fit: cover; }
-.placeholder { display: grid; place-items: center; background: var(--bg); color: var(--muted); font-weight: 700; }
+img,
+.placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+}
+img {
+  object-fit: cover;
+}
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 700;
+}

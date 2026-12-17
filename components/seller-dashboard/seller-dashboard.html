@@ -1,16 +1,37 @@
 <h1>Seller dashboard</h1>
 <div class="stats">
-  <div class="card"><span class="muted">Listings</span><strong data-text="listings">0</strong></div>
-  <div class="card"><span class="muted">Units in stock</span><strong data-text="units">0</strong></div>
-  <div class="card"><span class="muted">Inventory value</span><strong data-text="value">0</strong></div>
+  <div class="card">
+    <span class="muted">Listings</span><strong data-text="listings">0</strong>
+  </div>
+  <div class="card">
+    <span class="muted">Units in stock</span
+    ><strong data-text="units">0</strong>
+  </div>
+  <div class="card">
+    <span class="muted">Inventory value</span
+    ><strong data-text="value">0</strong>
+  </div>
 </div>
 <table>
-  <thead><tr><th>Product</th><th>Type</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Type</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th></th>
+    </tr>
+  </thead>
   <tbody data-list="rows"></tbody>
 </table>
 <template data-tpl="rows">
-  <tr><td data-text="name"></td><td data-text="type"></td><td data-text="price"></td><td data-text="stock"></td>
-  <td><button class="danger" data-action="delete">Delete</button></td></tr>
+  <tr>
+    <td data-text="name"></td>
+    <td data-text="type"></td>
+    <td data-text="price"></td>
+    <td data-text="stock"></td>
+    <td><button class="danger" data-action="delete">Delete</button></td>
+  </tr>
 </template>
 <h2>New listing</h2>
 <eg-product-form></eg-product-form>

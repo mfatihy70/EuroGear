@@ -1,10 +1,10 @@
-import { EgElement, fill, repeat } from '../../shared/kit';
-import { api } from '../../shared/api';
-import { eur, productTitle, specRows, stockText } from '../../shared/format';
-import { store } from '../../classical/store';
-import type { Product } from '../../shared/types';
-import css from './product-detail.css';
-import html from './product-detail.html';
+import { EgElement, fill, repeat } from "../../shared/kit";
+import { api } from "../../shared/api";
+import { eur, productTitle, specRows, stockText } from "../../shared/format";
+import { store } from "../../classical/store";
+import type { Product } from "../../shared/types";
+import css from "./product-detail.css";
+import html from "./product-detail.html";
 
 class EgProductDetail extends EgElement {
   #product?: Product;
@@ -12,19 +12,33 @@ class EgProductDetail extends EgElement {
   constructor() {
     super();
     this.mount(css, html);
-    this.$('[data-action=add]').addEventListener('click', () => store.addToCart(this.#product!.id));
+    this.$("[data-action=add]").addEventListener("click", () =>
+      store.addToCart(this.#product!.id),
+    );
   }
   async connectedCallback() {
     // the router put the id into the attribute: <eg-product-detail product-id="7">
-    const id = Number(this.getAttribute('product-id'));
-    const [product, schema] = await Promise.all([api.products.get(id), api.hardware.schema()]);
+    const id = Number(this.getAttribute("product-id"));
+    const [product, schema] = await Promise.all([
+      api.products.get(id),
+      api.hardware.schema(),
+    ]);
     this.#product = product;
     fill(this.root, {
-      title: productTitle(product), description: product.description, price: eur(product.priceCents),
-      stockText: stockText(product), image: product.imageUrl,
+      title: productTitle(product),
+      description: product.description,
+      price: eur(product.priceCents),
+      stockText: stockText(product),
+      image: product.imageUrl,
     });
-    repeat(this.root, 'specs', specRows(schema[product.type], product.hardware), (row, spec) => fill(row, spec));
-    this.$<HTMLButtonElement>('[data-action=add]').disabled = product.stock === 0;
+    repeat(
+      this.root,
+      "specs",
+      specRows(schema[product.type], product.hardware),
+      (row, spec) => fill(row, spec),
+    );
+    this.$<HTMLButtonElement>("[data-action=add]").disabled =
+      product.stock === 0;
   }
 }
-customElements.define('eg-product-detail', EgProductDetail);
+customElements.define("eg-product-detail", EgProductDetail);

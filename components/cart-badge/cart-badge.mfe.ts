@@ -1,8 +1,8 @@
-import { EgElement, fill } from '../../shared/kit';
-import { api } from '../../shared/api';
-import { EVENTS } from '../../microfrontend/contract';
-import css from './cart-badge.css';
-import html from './cart-badge.html';
+import { EgElement, fill } from "../../shared/kit";
+import { api } from "../../shared/api";
+import { EVENTS } from "../../microfrontend/contract";
+import css from "./cart-badge.css";
+import html from "./cart-badge.html";
 
 class EgCartBadge extends EgElement {
   constructor() {
@@ -19,4 +19,4 @@ class EgCartBadge extends EgElement {
     fill(this.root, { count: cart.items.reduce((n, i) => n + i.quantity, 0) });
   }
 }
-customElements.define('eg-cart-badge', EgCartBadge);
+customElements.define("eg-cart-badge", EgCartBadge);

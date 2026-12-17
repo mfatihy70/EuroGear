@@ -1,1 +1,1 @@
-import '../../components/account/account.mfe';
+import "../../components/account/account.mfe";

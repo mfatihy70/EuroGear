@@ -1,2 +1,7 @@
-form { max-width: 520px; }
-.fields { display: grid; gap: .75rem; }
+form {
+  max-width: 520px;
+}
+.fields {
+  display: grid;
+  gap: 0.75rem;
+}

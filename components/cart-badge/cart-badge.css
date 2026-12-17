@@ -1,2 +1,7 @@
-:host { display: inline-block; }
-a { color: var(--text); text-decoration: none; }
+:host {
+  display: inline-block;
+}
+a {
+  color: var(--text);
+  text-decoration: none;
+}

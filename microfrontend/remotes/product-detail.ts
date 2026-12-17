@@ -1,1 +1,1 @@
-import '../../components/product-detail/product-detail.mfe';
+import "../../components/product-detail/product-detail.mfe";
