@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eurogear
+      POSTGRES_PASSWORD: eurogear
+      POSTGRES_DB: eurogear
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eurogear"]
+      interval: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://eurogear:eurogear@db:5432/eurogear
+      UPLOAD_DIR: /app/uploads
+    ports: ["4000:4000"]
+    volumes: [uploads:/app/uploads]
+    depends_on:
+      db: { condition: service_healthy }
+
+  classical:
+    build: { context: ., dockerfile: frontend.Dockerfile, args: { VARIANT: classical } }
+    environment: { PORT: 3001, BACKEND_URL: "http://backend:4000" }
+    ports: ["3001:3001"]
+    depends_on: [backend]
+
+  microfrontend:
+    build: { context: ., dockerfile: frontend.Dockerfile, args: { VARIANT: microfrontend } }
+    environment: { PORT: 3002, BACKEND_URL: "http://backend:4000" }
+    ports: ["3002:3002"]
+    depends_on: [backend]
+
+volumes:
+  pgdata:
+  uploads:

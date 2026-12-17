@@ -1,0 +1,14 @@
+<h1>My account</h1>
+<form>
+  <label>Name <input name="name" required></label>
+  <label>Email <input name="email" type="email" required></label>
+  <label>Country <input name="country"></label>
+  <div class="row"><button>Save</button><span class="muted" data-show="saved" hidden>Saved</span></div>
+</form>
+<h2>Order history</h2>
+<p class="muted" data-show="noOrders" hidden>No orders yet.</p>
+<table data-show="hasOrders" hidden>
+  <thead><tr><th>#</th><th>Date</th><th>Items</th><th>Total</th></tr></thead>
+  <tbody data-list="orders"></tbody>
+</table>
+<template data-tpl="orders"><tr><td data-text="id"></td><td data-text="date"></td><td data-text="items"></td><td data-text="total"></td></tr></template>

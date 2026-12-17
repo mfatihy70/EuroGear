@@ -1,0 +1,16 @@
+{
+  "name": "eurogear",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node classical/build.mjs && node microfrontend/build.mjs",
+    "dev": "concurrently -k -n classical,mfe,watch-c,watch-m \"node classical/server.mjs\" \"node microfrontend/server.mjs\" \"node classical/build.mjs --watch\" \"node microfrontend/build.mjs --watch\"",
+    "typecheck": "tsc",
+    "backend": "npm --prefix backend run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

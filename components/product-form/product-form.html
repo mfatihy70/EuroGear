@@ -1,0 +1,26 @@
+<form>
+  <label>Component type <select name="type" required></select></label>
+
+  <div data-show="hasType" hidden>
+    <label>Model <select name="modelId"></select></label>
+
+    <fieldset data-role="details">
+      <legend>Hardware details</legend>
+      <label>Brand <input name="brand" required></label>
+      <label>Model name <input name="model" required></label>
+      <div class="fields" data-slot="fields"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your listing</legend>
+      <label>Price (EUR) <input name="price" type="number" min="0" step="0.01" required></label>
+      <label>Stock (optional) <input name="stock" type="number" min="0" placeholder="leave empty if you don't track stock"></label>
+      <label>Description <textarea name="description" rows="3"></textarea></label>
+      <label>Image <input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    </fieldset>
+
+    <button>Create listing</button>
+  </div>
+
+  <p class="muted" data-show="done" hidden>Listing created.</p>
+</form>

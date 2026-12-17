@@ -1,0 +1,12 @@
+<h1>Your cart</h1>
+<p class="muted" data-show="empty" hidden>Your cart is empty. <a href="/">Browse the catalog</a></p>
+<div data-show="filled" hidden>
+  <table>
+    <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead>
+    <tbody data-list="rows"></tbody>
+  </table>
+  <div class="row"><strong>Total: <span class="price" data-text="total"></span></strong><button data-action="checkout">Checkout</button></div>
+</div>
+<template data-tpl="rows">
+  <tr><td data-text="name"></td><td data-text="qty"></td><td data-text="line"></td><td><button class="danger" data-action="remove">Remove</button></td></tr>
+</template>
